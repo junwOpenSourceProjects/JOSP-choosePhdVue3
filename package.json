@@ -8,9 +8,7 @@
     "build": "nuxt build",
     "preview": "nuxt preview",
     "generate": "nuxt generate",
-    "typecheck": "nuxt typecheck",
-    "check:icons": "node scripts/check-icon-sizes.mjs",
-    "check:tokens": "node scripts/check-tokens.mjs"
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
@@ -27,5 +25,6 @@
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.4"
-  }
+  },
+  "packageManager": "pnpm@12.30.1"
 }

@@ -26,7 +26,6 @@ export default defineNuxtConfig({
       { code: 'ko-KR', name: '한국어', file: 'ko-KR.json' }
     ],
     langDir: 'locales',
-    lazy: true,
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'choosephd_lang',

@@ -86,7 +86,7 @@ const exportCsv = async () => {
     if (!res.ok) {
       const err = await res.json()
       const toast = useToast()
-      toast.add({ title: err.message || '导出失败', color: 'error', timeout: 5000 })
+      toast.add({ title: err.message || '导出失败', color: 'error', duration: 5000 })
       return
     }
     const blob = await res.blob()

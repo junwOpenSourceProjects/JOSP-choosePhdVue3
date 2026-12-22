@@ -2,7 +2,7 @@ function scrambleString(str: string): string {
   const chars = [...str]
   for (let i = 0; i < chars.length; i += 3) {
     if (i + 2 < chars.length) {
-      ;[chars[i + 1], chars[i + 2]] = [chars[i + 2], chars[i + 1]]
+      ;[chars[i + 1], chars[i + 2]] = [chars[i + 2]!, chars[i + 1]!]
     }
   }
   return chars.join('')
