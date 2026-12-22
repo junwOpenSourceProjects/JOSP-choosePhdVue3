@@ -82,18 +82,7 @@ export default defineNuxtConfig({
     fonts: false
   },
 
-  // Vite: ECharts / vue-echarts 拆 chunk
-  vite: {
-    build: {
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            echarts: ['echarts', 'echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers', 'vue-echarts']
-          }
-        }
-      }
-    }
-  },
+  // Vite 8/Rolldown uses its default code splitting.
 
   ssr: true,
 
