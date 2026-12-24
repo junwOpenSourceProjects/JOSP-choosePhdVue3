@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { UniversityDetail, UniversityTag } from '~/types'
+import { getApiErrorMessage } from '~/utils/error'
 
 const localePath = useLocalePath()
 const { t } = useI18n()
@@ -52,8 +53,8 @@ const fetchTags = async () => {
   loading.value = true
   try {
     tags.value = await $api<UniversityTag[]>('/api/v1/admin/university-tags')
-  } catch (e: any) {
-    error.value = e?.message || '获取标签失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '获取标签失败'
   } finally {
     loading.value = false
   }
@@ -108,8 +109,8 @@ const saveTag = async () => {
     form.value = emptyForm()
     editingId.value = null
     await fetchTags()
-  } catch (e: any) {
-    error.value = e?.message || '保存失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '保存失败'
   } finally {
     saving.value = false
   }
@@ -129,8 +130,8 @@ const confirmDelete = async () => {
     deleteConfirmOpen.value = false
     deleteTarget.value = null
     await fetchTags()
-  } catch (e: any) {
-    error.value = e?.message || '删除失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '删除失败'
   } finally {
     deleting.value = false
   }
@@ -142,8 +143,8 @@ const loadUniversityTags = async () => {
   try {
     const res = await $api<UniversityDetail>(`/api/v1/universities/${encodeURIComponent(assignUrlId.value.trim())}`)
     assignTagIds.value = res.tags?.map(t => t.id) || []
-  } catch (e: any) {
-    assignMessage.value = e?.message || '加载院校标签失败'
+  } catch (e) {
+    assignMessage.value = getApiErrorMessage(e) || '加载院校标签失败'
   }
 }
 
@@ -160,8 +161,8 @@ const saveUniversityTags = async () => {
       body: assignTagIds.value
     })
     assignMessage.value = '保存成功'
-  } catch (e: any) {
-    assignMessage.value = e?.message || '保存失败'
+  } catch (e) {
+    assignMessage.value = getApiErrorMessage(e) || '保存失败'
   } finally {
     assigning.value = false
   }

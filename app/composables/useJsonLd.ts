@@ -1,4 +1,4 @@
-export function useJsonLd(script: Record<string, any>) {
+export function useJsonLd(script: Record<string, unknown>) {
   useHead({
     script: [
       {

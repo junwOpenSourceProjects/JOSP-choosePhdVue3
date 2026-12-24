@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends Record<string, any>">
+<script setup lang="ts" generic="T extends object">
 interface Column {
   key: string
   label: string
@@ -12,6 +12,9 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+
+const cellValue = (row: T, key: string): unknown =>
+  (row as unknown as Record<string, unknown>)[key]
 
 const alignClass = (align?: 'left' | 'center' | 'right') => {
   const map = {
@@ -60,8 +63,8 @@ const alignClass = (align?: 'left' | 'center' | 'right') => {
             class="px-[var(--spacing-md)] py-[var(--spacing-md)]"
             :class="alignClass(col.align)"
           >
-            <slot :name="col.key" :row="row" :value="row[col.key]">
-              {{ row[col.key] ?? '-' }}
+            <slot :name="col.key" :row="row" :value="cellValue(row, col.key)">
+              {{ cellValue(row, col.key) ?? '-' }}
             </slot>
           </td>
         </tr>

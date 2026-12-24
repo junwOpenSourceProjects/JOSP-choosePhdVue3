@@ -93,7 +93,7 @@ const closeMobileMenu = () => {
             @change="switchLocale(($event.target as HTMLSelectElement).value)"
           >
             <option v-for="l in locales" :key="l.code" :value="l.code">
-              {{ (l as any).name }}
+              {{ l.name ?? l.code }}
             </option>
           </select>
 

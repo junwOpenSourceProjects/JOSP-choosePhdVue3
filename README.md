@@ -41,6 +41,19 @@ pnpm build
 pnpm preview
 ```
 
+## 代码检查与测试
+
+```bash
+# ESLint（TypeScript + Vue，@typescript-eslint/no-explicit-any 为 error）
+pnpm lint
+
+# TypeScript / Vue 类型检查
+pnpm typecheck
+
+# Vitest 单元测试（tests/**/*.test.ts）
+pnpm test
+```
+
 ## 常见问题
 
 ### 1. 启动时报 `Can't resolve 'tailwindcss' in './app/assets/css'`

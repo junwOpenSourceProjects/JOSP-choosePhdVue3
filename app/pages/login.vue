@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getApiErrorMessage } from '~/utils/error'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 
@@ -30,8 +32,8 @@ const submit = async () => {
     await authStore.login({ username: username.value, password: password.value })
     const redirect = (route.query.redirect as string) || localePath('/')
     await router.push(redirect)
-  } catch (err: any) {
-    error.value = err?.message || err?.data?.message || t('auth.loginError')
+  } catch (err) {
+    error.value = getApiErrorMessage(err) || t('auth.loginError')
   } finally {
     loading.value = false
   }

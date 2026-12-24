@@ -46,8 +46,8 @@ export function useApi() {
     }
   }
 
-  return async function $api<T>(url: string, options: Record<string, any> = {}): Promise<T> {
-    const headers: Record<string, string> = { ...(options.headers || {}) }
+  return async function $api<T>(url: string, options: Record<string, unknown> = {}): Promise<T> {
+    const headers: Record<string, string> = { ...((options.headers as Record<string, string> | undefined) || {}) }
 
     if (token.value) {
       headers.Authorization = `Bearer ${token.value}`

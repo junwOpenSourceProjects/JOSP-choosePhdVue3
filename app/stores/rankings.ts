@@ -8,7 +8,7 @@ export const useRankingsStore = defineStore('rankings', () => {
   const subjects = ref<Subject[]>([])
   const loading = ref(false)
 
-  const fetchSources = async (params?: Record<string, any>) => {
+  const fetchSources = async (params?: Record<string, unknown>) => {
     loading.value = true
     try {
       const res = await $api<PageResult<RankingSource>>('/api/v1/sources', {
@@ -25,7 +25,7 @@ export const useRankingsStore = defineStore('rankings', () => {
     return await $api<RankingSource>(`/api/v1/sources/${id}`)
   }
 
-  const fetchEntries = async (id: number, params?: Record<string, any>) => {
+  const fetchEntries = async (id: number, params?: Record<string, unknown>) => {
     return await $api<PageResult<RankingEntryVo>>(`/api/v1/sources/${id}/entries`, {
       method: 'GET',
       query: params,

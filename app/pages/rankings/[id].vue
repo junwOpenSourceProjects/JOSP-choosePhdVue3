@@ -160,9 +160,9 @@ const columns = computed(() => {
   return base
 })
 
-const deltaText = (row: RankingEntryVo | Record<string, any>) => {
-  const delta = (row as RankingEntryVo).rankDelta
-  if (!delta || delta === 0) return '—'
+const deltaText = (row: RankingEntryVo | Record<string, unknown>) => {
+  const delta = (row as { rankDelta?: unknown }).rankDelta
+  if (typeof delta !== 'number' || !delta) return '—'
   const sign = delta > 0 ? '+' : ''
   return `${sign}${delta}`
 }

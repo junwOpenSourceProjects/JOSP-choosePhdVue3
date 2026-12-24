@@ -12,6 +12,8 @@
  *
  * <p>AdminInterceptor 兜底（项目 commit 54ffcfd），无 admin 权限返 403。
  */
+import { getApiErrorMessage } from '~/utils/error'
+
 const localePath = useLocalePath()
 const { t } = useI18n()
 
@@ -81,8 +83,8 @@ const fetchRecent = async () => {
   try {
     const res = await $api<{ code: number; data: AuditRecord[] }>(`/admin/scrape-audit/recent?limit=${recentLimit.value}`)
     records.value = res?.data ?? []
-  } catch (e: any) {
-    error.value = e?.message || '加载失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '加载失败'
     records.value = []
   } finally {
     loading.value = false
@@ -108,8 +110,8 @@ const queryIp = async () => {
   try {
     const res = await $api<{ code: number; data: { ip: string; count: number } }>(`/admin/scrape-audit/ip-count?ip=${encodeURIComponent(ipQuery.value.trim())}&hours=${ipQueryHours.value}`)
     ipQueryResult.value = res?.data ?? null
-  } catch (e: any) {
-    error.value = e?.message || '查询失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '查询失败'
     ipQueryResult.value = null
   }
 }
@@ -156,8 +158,8 @@ const downloadExport = async () => {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(objectUrl)
-  } catch (e: any) {
-    error.value = e?.message || '导出失败'
+  } catch (e) {
+    error.value = getApiErrorMessage(e) || '导出失败'
   } finally {
     exportLoading.value = false
   }

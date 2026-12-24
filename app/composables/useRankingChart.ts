@@ -8,15 +8,28 @@ export interface RankSeries {
   data: (number | null)[]
 }
 
+/** ECharts tooltip formatter 入参中实际用到的字段。 */
+interface TooltipParam {
+  axisValue?: string | number
+  marker?: string
+  seriesName?: string
+  name?: string
+  value?: string | number | null
+}
+
 /**
  * 判断一条 ranking 记录是否有效 (有排名)。
  *
  * <p>rankValue 9999 在数据库里代表"未参评/不适用"，< 1 也无意义，
  * 所以这里把这两个边界都视为无效。
  */
-export function isRanked(row: RankingEntryVo | Record<string, any>): boolean {
-  const r = row as RankingEntryVo
-  return r.rankValue != null && r.rankValue > 0 && r.rankValue < 9999
+function readRankValue(row: RankingEntryVo | Record<string, unknown>): number | null {
+  const rank = (row as { rankValue?: unknown }).rankValue
+  return typeof rank === 'number' && rank > 0 && rank < 9999 ? rank : null
+}
+
+export function isRanked(row: RankingEntryVo | Record<string, unknown>): boolean {
+  return readRankValue(row) !== null
 }
 
 /**
@@ -25,9 +38,8 @@ export function isRanked(row: RankingEntryVo | Record<string, any>): boolean {
  * @param row RankingEntryVo 或任意含 rankValue 字段的对象
  * @returns rankValue (1-9998 范围内) 或 null
  */
-export function rankValue(row: RankingEntryVo | Record<string, any>): number | null {
-  const r = row as RankingEntryVo
-  return isRanked(r) ? r.rankValue! : null
+export function rankValue(row: RankingEntryVo | Record<string, unknown>): number | null {
+  return readRankValue(row)
 }
 
 /** 趋势图/柱状图统一配色 — 7 色循环 (跟 DESIGN.md 品牌色 + 辅助色对齐)。 */
@@ -60,8 +72,8 @@ export function useRankingChart() {
     return {
       tooltip: {
         trigger: 'axis',
-        formatter: (params: any[]) => {
-          const year = params[0]?.axisValue
+        formatter: (params: TooltipParam[]) => {
+          const year = params[0]?.axisValue ?? ''
           const lines = params
             .filter((p) => p.value != null)
             .map((p) => `${p.marker} ${p.seriesName}: #${p.value}`)
@@ -126,9 +138,10 @@ export function useRankingChart() {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' as const },
-        formatter: (params: any[]) => {
+        formatter: (params: TooltipParam[]) => {
           const p = params[0]
-          return `${p.name}<br/>排名: #${p.value}`
+          if (!p) return ''
+          return `${p.name ?? ''}<br/>排名: #${p.value ?? ''}`
         }
       },
       grid: {

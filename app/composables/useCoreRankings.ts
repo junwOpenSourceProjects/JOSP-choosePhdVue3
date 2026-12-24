@@ -29,9 +29,9 @@ export const CORE_RANKING_SOURCE_IDS = new Set([4, 11, 16, 19, 46, 54, 268, 269,
  * @param entry RankingEntryVo 或任意含 sourceId 字段的对象
  * @returns true 当 entry.sourceId 在 CORE_RANKING_SOURCE_IDS 内
  */
-export function isCoreRanking(entry: RankingEntryVo | Record<string, any>): boolean {
-  const e = entry as RankingEntryVo
-  return e.sourceId != null && CORE_RANKING_SOURCE_IDS.has(e.sourceId)
+export function isCoreRanking(entry: RankingEntryVo | Record<string, unknown>): boolean {
+  const sourceId = (entry as { sourceId?: unknown }).sourceId
+  return typeof sourceId === 'number' && CORE_RANKING_SOURCE_IDS.has(sourceId)
 }
 
 /**
