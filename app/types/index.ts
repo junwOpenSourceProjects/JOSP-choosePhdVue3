@@ -121,7 +121,7 @@ export interface PageResult<T> {
   total: number
   page: number
   size: number
-  pages: number
+  pages?: number
 }
 
 export interface LoginCredentials {

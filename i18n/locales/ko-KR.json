@@ -26,7 +26,7 @@
     "title": "choosePhd",
     "subtitle": "데이터 기반 박사과정 선정 플랫폼",
     "hero": "모든 박사과정 지원을 신뢰할 수 있는 데이터 위에",
-    "heroSub": "전 세계 10개 이상의 권위 있는 랭킹을 통합하여 5,000개 이상의 대학을 망라, 최적의 진학 결정을 지원합니다",
+    "heroSub": "전 세계 270개 이상의 권위 있는 랭킹과 7,000개 이상의 대학 데이터를 통합하여 더 나은 진학 결정을 지원합니다",
     "ctaBrowse": "대학 둘러보기",
     "ctaCompare": "비교 시작하기",
     "statsUniversities": "대학",
@@ -35,7 +35,24 @@
     "statsSubjects": "학문 분야",
     "featuredRankings": "주요 랭킹",
     "topUniversities": "최상위 대학",
-    "quickEntry": "바로 가기"
+    "quickEntry": "바로 가기",
+    "heroLine1": "데이터로",
+    "heroLine2": "박사 대학원을 선택하세요.",
+    "heroSearchPlaceholder": "대학 이름을 입력해 순위를 확인하세요…",
+    "heroSearchButton": "검색",
+    "quickRankings": "주요 순위",
+    "liveSnapshot": "최신 세계 대학 순위",
+    "liveSnapshotMeta": "공개 순위 데이터 · 클릭하여 자세히 보기",
+    "featuredSub": "서로 다른 지표의 주요 순위를 출발점으로 삼아 대학을 다각도로 비교하세요.",
+    "viewAllRankings": "모든 순위 보기",
+    "topSub": "최신 종합 순위 상위 대학을 살펴 보고 순위 변화를 확인하세요.",
+    "browseAllUniversities": "전체 대학 탐색",
+    "quickEntrySub": "대학 탐색, 순위 확인, 비교, 목록 관리를 한 흐름으로.",
+    "dataNoteTitle": "하나의 숫자만 믿지 마세요",
+    "dataNoteBody": "QS는 평판과 국제성을, US News와 ARWU는 연구 성과를 중시합니다. 여러 지표를 함께 봐야 전체 그림이 보입니다.",
+    "learnMethodology": "순위 평가 방식 비교",
+    "openCompare": "대학 비교하기",
+    "rankSourceLabel": "종합 순위 스냅샷"
   },
   "universities": {
     "title": "대학 목록",
@@ -51,7 +68,20 @@
     "noResults": "일치하는 대학이 없습니다",
     "addToShortlist": "목록에 추가",
     "adding": "추가 중…",
-    "viewDetail": "상세 보기"
+    "viewDetail": "상세 보기",
+    "eyebrow": "UNIVERSITY DIRECTORY",
+    "resultCount": "총 {total}개 대학",
+    "filterPanel": "필터",
+    "allContinents": "전체 대륙",
+    "allTags": "전체 태그",
+    "clearFilters": "필터 초기화",
+    "viewGrid": "그리드",
+    "viewTable": "목록",
+    "bestRankLabel": "최고 순위",
+    "noResultsHint": "필터를 줄이거나 다른 검색어를 입력해 보세요.",
+    "loadErrorTitle": "대학 데이터를 불러올 수 없습니다",
+    "loadErrorDesc": "잠시 후 다시 시도하거나 로컬 API 서비스 상태를 확인하세요.",
+    "schoolIndex": "대학 인덱스"
   },
   "universityDetail": {
     "title": "대학 상세",
@@ -112,12 +142,31 @@
     "universityColumn": "대학",
     "countryColumn": "국가",
     "scoreColumn": "점수",
-    "rankDeltaColumn": "순위 변동"
+    "rankDeltaColumn": "순위 변동",
+    "eyebrow": "RANKING SOURCES",
+    "searchPlaceholder": "순위명 또는 기관 검색…",
+    "resultCount": "{count}개 순위",
+    "viewTable": "표",
+    "viewCard": "카드",
+    "openSource": "순위 열기",
+    "entriesLabel": "순위 기록",
+    "yearsLabel": "연도 범위",
+    "viewData": "순위 목록",
+    "viewInsights": "차트 분석",
+    "filterByYear": "연도",
+    "topCount": "표시 수",
+    "rankHeaderNote": "왼쪽일수록 상위 순위입니다. 연도와 표시 수를 바꿔 보세요.",
+    "loadErrorTitle": "순위 데이터를 불러올 수 없습니다"
   },
   "subjects": {
     "title": "분야별 랭킹",
     "subtitle": "발행 기관별로 분야별 랭킹을 둘러보고 연구 방향을 찾으세요.",
-    "noData": "분야 데이터가 없습니다"
+    "noData": "분야 데이터가 없습니다",
+    "eyebrow": "SUBJECT RANKINGS",
+    "searchPlaceholder": "학과명 검색…",
+    "subjectCount": "{count}개 전공 분야",
+    "selectOrg": "발행 기관",
+    "viewRanking": "순위 보기"
   },
   "compare": {
     "title": "대학 비교",
@@ -134,7 +183,16 @@
     "dimensionColumn": "랭킹 / 항목",
     "country": "국가",
     "region": "지역",
-    "selectPrompt": "비교할 대학을 하나 이상 선택하세요"
+    "selectPrompt": "비교할 대학을 하나 이상 선택하세요",
+    "eyebrow": "SIDE-BY-SIDE",
+    "selectedCount": "{count}/3개 선택됨",
+    "clearSelection": "모두 지우기",
+    "searchHint": "한/영 대학명 검색, 최대 3개 비교",
+    "emptyTitle": "비교할 대학을 선택하세요",
+    "emptyDesc": "국가, 최신 순위, 연도별 추이를 나란히 비교하세요. 관심 목록에서 바로 추가할 수도 있습니다.",
+    "removeLabel": "제거",
+    "latestSnapshot": "순위별 최신 등수",
+    "trendSection": "순위 추이 비교"
   },
   "shortlist": {
     "title": "선정 목록",
@@ -151,7 +209,8 @@
     "priority": "우선순위",
     "note": "메모",
     "unknown": "알 수 없음",
-    "browseUniversities": "대학 목록으로"
+    "browseUniversities": "대학 목록으로",
+    "countLabel": "관심 대학 {count}개"
   },
   "auth": {
     "login": "로그인",
@@ -244,6 +303,8 @@
     "previousPage": "이전",
     "nextPage": "다음",
     "page": "{page}페이지",
-    "totalItems": "총 {total}건"
+    "totalItems": "총 {total}건",
+    "errorTitle": "데이터를 일시적으로 사용할 수 없습니다",
+    "errorDesc": "네트워크 또는 API 서비스를 확인한 후 다시 시도하세요."
   }
 }

@@ -3,15 +3,24 @@ interface Column {
   key: string
   label: string
   align?: 'left' | 'center' | 'right'
+  width?: string
 }
 
 interface Props {
   columns: Column[]
   rows: T[]
   loading?: boolean
+  minWidth?: string
+  emptyText?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  loading: false,
+  minWidth: '640px',
+  emptyText: '',
+})
+
+const { t } = useI18n()
 
 const cellValue = (row: T, key: string): unknown =>
   (row as unknown as Record<string, unknown>)[key]
@@ -27,44 +36,42 @@ const alignClass = (align?: 'left' | 'center' | 'right') => {
 </script>
 
 <template>
-  <div class="w-full border border-[var(--color-hairline)] rounded-[var(--rounded-md)] overflow-hidden bg-[var(--color-canvas)]">
-    <table class="w-full text-[var(--text-body-sm)]">
-      <thead class="bg-[var(--color-surface)] text-[var(--color-steel)]">
+  <div class="data-table-shell">
+    <table class="data-table" :style="{ minWidth: props.minWidth }">
+      <thead>
         <tr>
           <th
             v-for="col in columns"
             :key="col.key"
-            class="px-[var(--spacing-md)] py-[var(--spacing-sm)] font-semibold text-[var(--text-caption)]"
+            :style="col.width ? { width: col.width } : undefined"
             :class="alignClass(col.align)"
+            scope="col"
           >
             {{ col.label }}
           </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-if="loading" class="border-b border-[var(--color-hairline-soft)]">
-          <td :colspan="columns.length" class="px-[var(--spacing-md)] py-[var(--spacing-md)] text-[var(--color-steel)]">
-            加载中…
+        <template v-if="loading">
+          <tr v-for="i in 5" :key="`skeleton-${i}`">
+            <td v-for="col in columns" :key="col.key" :class="alignClass(col.align)">
+              <div class="h-4 w-20 max-w-full animate-pulse rounded bg-[var(--color-surface-soft)]" />
+            </td>
+          </tr>
+        </template>
+        <tr v-else-if="rows.length === 0">
+          <td :colspan="columns.length" class="py-16 text-center text-[var(--color-steel)]">
+            {{ props.emptyText || t('common.noData') }}
           </td>
         </tr>
-        <tr v-else-if="rows.length === 0" class="border-b border-[var(--color-hairline-soft)]">
-          <td :colspan="columns.length" class="px-[var(--spacing-md)] py-[var(--spacing-md)] text-[var(--color-steel)]">
-            暂无数据
-          </td>
-        </tr>
-        <tr
-          v-for="(row, idx) in rows"
-          :key="idx"
-          class="border-b border-[var(--color-hairline-soft)] last:border-b-0 hover:bg-[var(--color-surface-soft)] transition-colors"
-        >
+        <tr v-for="(row, idx) in rows" :key="idx">
           <td
             v-for="col in columns"
             :key="col.key"
-            class="px-[var(--spacing-md)] py-[var(--spacing-md)]"
             :class="alignClass(col.align)"
           >
-            <slot :name="col.key" :row="row" :value="cellValue(row, col.key)">
-              {{ cellValue(row, col.key) ?? '-' }}
+            <slot :name="col.key" :row="row" :value="cellValue(row, col.key)" :index="idx">
+              {{ cellValue(row, col.key) ?? '—' }}
             </slot>
           </td>
         </tr>

@@ -2,7 +2,6 @@
 import type { UniversityDetail, UniversityTag } from '~/types'
 import { getApiErrorMessage } from '~/utils/error'
 
-const localePath = useLocalePath()
 const { t } = useI18n()
 
 useHead({ title: () => t('admin.universityTags') })
@@ -75,8 +74,8 @@ const startEdit = (tag: UniversityTag) => {
     category: tag.category || 'other',
     color: tag.color || '',
     description: tag.description || '',
-    sortOrder: tag.sortOrder || 0,
-    active: 1
+    sortOrder: tag.sortOrder ?? 0,
+    active: tag.active ?? 1
   }
   error.value = ''
 }
@@ -182,15 +181,22 @@ const categoryLabel = (category?: string) => {
 
 <template>
   <div class="container-page py-[var(--spacing-section)]">
+    <AppAdminNav />
     <h1 class="heading-lg text-[var(--color-ink)] mb-[var(--spacing-md)]">{{ $t('admin.tagManagement') }}</h1>
     <p class="subtitle text-[var(--color-steel)] mb-[var(--spacing-xl)]">
       {{ $t('admin.tagManagementDesc') }}
     </p>
+    <p v-if="error && !loading" class="mb-[var(--spacing-md)] rounded-[var(--radius-md)] border border-[var(--color-error)] bg-[var(--color-error-bg)] p-3 text-sm text-[var(--color-error)]">
+      {{ error }}
+    </p>
 
     <AppCard variant="feature" class="mb-[var(--spacing-xl)]">
-      <h2 class="heading-sm text-[var(--color-ink)] mb-[var(--spacing-md)]">
-        {{ editingId == null ? $t('admin.createTag') : $t('admin.editTag') }}
-      </h2>
+      <div class="mb-[var(--spacing-md)] flex items-center justify-between gap-4">
+        <h2 class="heading-sm text-[var(--color-ink)]">
+          {{ editingId == null ? $t('admin.createTag') : $t('admin.editTag') }}
+        </h2>
+        <AppButton v-if="editingId != null" variant="tertiary" size="sm" @click="startCreate">{{ $t('admin.createTag') }}</AppButton>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[var(--spacing-md)] mb-[var(--spacing-md)]">
         <div>
           <label class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('admin.tagSlug') }}</label>
@@ -221,7 +227,7 @@ const categoryLabel = (category?: string) => {
         </div>
         <div class="sm:col-span-2 lg:col-span-4">
           <label class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('admin.tagDescription') }}</label>
-          <textarea v-model="form.description" rows="3" class="text-input h-auto py-[var(--spacing-md)]" placeholder="标签的简短介绍，用于前端展示"></textarea>
+          <textarea v-model="form.description" rows="3" class="text-input h-auto py-[var(--spacing-md)]" placeholder="标签的简短介绍，用于前端展示" />
         </div>
         <div>
           <label class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('admin.tagSortOrder') }}</label>
@@ -235,7 +241,6 @@ const categoryLabel = (category?: string) => {
           </select>
         </div>
       </div>
-      <p v-if="error" class="body-sm text-[var(--color-error)] mb-[var(--spacing-md)]">{{ error }}</p>
       <div class="flex gap-[var(--spacing-md)]">
         <AppButton variant="primary" :disabled="saving" @click="saveTag">
           {{ saving ? $t('admin.saving') : $t('admin.save') }}

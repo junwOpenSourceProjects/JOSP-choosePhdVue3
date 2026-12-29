@@ -26,7 +26,7 @@
     "title": "choosePhd",
     "subtitle": "データ駆動型 博士課程選定プラットフォーム",
     "hero": "すべての博士課程への出願を信頼できるデータに基づいて",
-    "heroSub": "世界10以上の主要ランキングを統合し、5,000以上の大学を網羅。最適な進学先選びをサポートします",
+    "heroSub": "世界270以上の主要ランキングと7,000以上の大学データを統合し、より賢明な進学先選びをサポートします",
     "ctaBrowse": "大学を探す",
     "ctaCompare": "比較を始める",
     "statsUniversities": "対象大学",
@@ -35,7 +35,24 @@
     "statsSubjects": "学科",
     "featuredRankings": "注目ランキング",
     "topUniversities": "トップ大学",
-    "quickEntry": "クイックアクセス"
+    "quickEntry": "クイックアクセス",
+    "heroLine1": "データで、",
+    "heroLine2": "博士課程の選択を。",
+    "heroSearchPlaceholder": "大学名を入力してランキングを確認…",
+    "heroSearchButton": "検索",
+    "quickRankings": "主要ランキング",
+    "liveSnapshot": "最新世界ランキング",
+    "liveSnapshotMeta": "公開ランキングデータ · クリックで詳細へ",
+    "featuredSub": "指標の異なる主要ランキングを起点に、多角的に大学を比較しましょう。",
+    "viewAllRankings": "すべてのランキング",
+    "topSub": "最新の総合ランキング上位校から、大学ごとの順位推移を確認できます。",
+    "browseAllUniversities": "すべての大学を見る",
+    "quickEntrySub": "大学探し、ランキング確認、比較、リスト管理までスムーズに。",
+    "dataNoteTitle": "一つの順位だけに頼らない",
+    "dataNoteBody": "QSは評判と国際性、US NewsやARWUは研究実績を重視。複数の指標で全体像をつかみましょう。",
+    "learnMethodology": "ランキング指標を比較する",
+    "openCompare": "大学を比較する",
+    "rankSourceLabel": "総合ランキング"
   },
   "universities": {
     "title": "大学一覧",
@@ -51,7 +68,20 @@
     "noResults": "該当する大学が見つかりません",
     "addToShortlist": "リストに追加",
     "adding": "追加中…",
-    "viewDetail": "詳細を見る"
+    "viewDetail": "詳細を見る",
+    "eyebrow": "UNIVERSITY DIRECTORY",
+    "resultCount": "全 {total} 校",
+    "filterPanel": "絞り込み",
+    "allContinents": "すべての地域",
+    "allTags": "すべてのタグ",
+    "clearFilters": "条件をリセット",
+    "viewGrid": "グリッド",
+    "viewTable": "リスト",
+    "bestRankLabel": "最高順位",
+    "noResultsHint": "条件を減らすか、別のキーワードをお試しください。",
+    "loadErrorTitle": "大学データを読み込めません",
+    "loadErrorDesc": "しばらくしてから再試行するか、APIサービスの状態をご確認ください。",
+    "schoolIndex": "大学インデックス"
   },
   "universityDetail": {
     "title": "大学詳細",
@@ -112,12 +142,31 @@
     "universityColumn": "大学",
     "countryColumn": "国",
     "scoreColumn": "スコア",
-    "rankDeltaColumn": "順位変動"
+    "rankDeltaColumn": "順位変動",
+    "eyebrow": "RANKING SOURCES",
+    "searchPlaceholder": "ランキング名・発行機関で絞り込み…",
+    "resultCount": "{count} 件のランキング",
+    "viewTable": "表",
+    "viewCard": "カード",
+    "openSource": "ランキングを開く",
+    "entriesLabel": "掲載校数",
+    "yearsLabel": "対象年数",
+    "viewData": "ランキング一覧",
+    "viewInsights": "グラフ分析",
+    "filterByYear": "年",
+    "topCount": "表示件数",
+    "rankHeaderNote": "左ほど上位です。年と表示件数を切り替えられます。",
+    "loadErrorTitle": "ランキングデータを読み込めません"
   },
   "subjects": {
     "title": "分野別ランキング",
     "subtitle": "発行機関ごとに分野別ランキングを閲覧し、研究分野を見つけましょう。",
-    "noData": "分野データがありません"
+    "noData": "分野データがありません",
+    "eyebrow": "SUBJECT RANKINGS",
+    "searchPlaceholder": "分野名で検索…",
+    "subjectCount": "{count} 分野",
+    "selectOrg": "発行機関",
+    "viewRanking": "ランキングを見る"
   },
   "compare": {
     "title": "大学比較",
@@ -134,7 +183,16 @@
     "dimensionColumn": "ランキング / 項目",
     "country": "国",
     "region": "地域",
-    "selectPrompt": "比較する大学を選択してください"
+    "selectPrompt": "比較する大学を選択してください",
+    "eyebrow": "SIDE-BY-SIDE",
+    "selectedCount": "{count}/3 校を選択中",
+    "clearSelection": "すべて解除",
+    "searchHint": "日本語・英語で検索、最大3校まで比較",
+    "emptyTitle": "比較する大学を選択してください",
+    "emptyDesc": "国・地域、最新順位、推移を並べて比較できます。選校リストからも追加可能です。",
+    "removeLabel": "削除",
+    "latestSnapshot": "ランキング別最新順位",
+    "trendSection": "順位推移の比較"
   },
   "shortlist": {
     "title": "選考リスト",
@@ -151,7 +209,8 @@
     "priority": "優先度",
     "note": "メモ",
     "unknown": "不明",
-    "browseUniversities": "大学一覧へ"
+    "browseUniversities": "大学一覧へ",
+    "countLabel": "選択中の大学：{count} 校"
   },
   "auth": {
     "login": "ログイン",
@@ -228,7 +287,7 @@
   "common": {
     "loading": "読み込み中...",
     "error": "エラーが発生しました",
-    "retry": "再試行",
+    "retry": "再読み込み",
     "save": "保存",
     "cancel": "キャンセル",
     "delete": "削除",
@@ -244,6 +303,8 @@
     "previousPage": "前へ",
     "nextPage": "次へ",
     "page": "{page}ページ目",
-    "totalItems": "全 {total} 件"
+    "totalItems": "全 {total} 件",
+    "errorTitle": "データを一時的に利用できません",
+    "errorDesc": "通信またはAPIサービスに問題が発生しています。再試行してください。"
   }
 }

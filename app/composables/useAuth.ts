@@ -21,18 +21,24 @@ export function useAuth() {
     }
   }
 
-  const initAuth = async () => {
+  const initAuth = async (force = false) => {
     if (!token.value) {
       user.value = null
       return
     }
+    // SSR plugin or login() may already have populated user for this token; avoid redundant /auth/me calls.
+    if (!force && user.value) return
 
     try {
       const me = await $api<User>('/api/v1/auth/me')
       user.value = me
-    } catch {
-      token.value = null
-      user.value = null
+    } catch (err) {
+      // Only invalidate session on explicit auth rejection — never on transient 429 / network / 5xx errors.
+      const status = (err as { status?: number })?.status
+      if (status === 401 || status === 403) {
+        token.value = null
+        user.value = null
+      }
     }
   }
 

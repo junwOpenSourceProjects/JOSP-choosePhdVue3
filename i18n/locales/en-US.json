@@ -26,7 +26,7 @@
     "title": "choosePhd",
     "subtitle": "Data-Driven PhD Program Selection Platform",
     "hero": "Build every PhD application on reliable data",
-    "heroSub": "Integrating 10+ authoritative global rankings covering 5,000+ institutions to help you make the most informed program decisions",
+    "heroSub": "Integrating 270+ global rankings and 7,000+ institutions to help you make informed program decisions with data",
     "ctaBrowse": "Browse Universities",
     "ctaCompare": "Start Comparing",
     "statsUniversities": "Institutions",
@@ -35,7 +35,24 @@
     "statsSubjects": "Subjects",
     "featuredRankings": "Featured Rankings",
     "topUniversities": "Top Universities",
-    "quickEntry": "Quick Access"
+    "quickEntry": "Quick Access",
+    "heroLine1": "Data that helps you",
+    "heroLine2": "choose your PhD well.",
+    "heroSearchPlaceholder": "Search a university and inspect its rankings…",
+    "heroSearchButton": "Search",
+    "quickRankings": "Popular rankings",
+    "liveSnapshot": "Latest world ranking snapshot",
+    "liveSnapshotMeta": "Live public ranking data · Click to explore",
+    "featuredSub": "Rankings measure different things. Start with the major indices, then compare across them.",
+    "viewAllRankings": "All rankings",
+    "topSub": "Browse top-ranked universities in the latest world table and inspect their ranking history.",
+    "browseAllUniversities": "Explore all universities",
+    "quickEntrySub": "Go from discovery and rankings to comparison and a focused shortlist.",
+    "dataNoteTitle": "Never rely on one number",
+    "dataNoteBody": "QS weights reputation and internationalization; US News and ARWU emphasize research output. Cross-ranking context reveals the full picture.",
+    "learnMethodology": "Compare ranking methodologies",
+    "openCompare": "Compare universities",
+    "rankSourceLabel": "World ranking snapshot"
   },
   "universities": {
     "title": "Universities",
@@ -51,7 +68,20 @@
     "noResults": "No matching universities found",
     "addToShortlist": "Add to Shortlist",
     "adding": "Adding...",
-    "viewDetail": "View Details"
+    "viewDetail": "View Details",
+    "eyebrow": "UNIVERSITY DIRECTORY",
+    "resultCount": "{total} universities",
+    "filterPanel": "Filters",
+    "allContinents": "All regions",
+    "allTags": "All tags",
+    "clearFilters": "Reset filters",
+    "viewGrid": "Grid",
+    "viewTable": "List",
+    "bestRankLabel": "Best rank",
+    "noResultsHint": "Try fewer filters or a different search keyword.",
+    "loadErrorTitle": "University data is temporarily unavailable",
+    "loadErrorDesc": "Please try again later or check whether the local API service is running.",
+    "schoolIndex": "University index"
   },
   "universityDetail": {
     "title": "University Details",
@@ -112,12 +142,31 @@
     "universityColumn": "University",
     "countryColumn": "Country",
     "scoreColumn": "Score",
-    "rankDeltaColumn": "Rank Change"
+    "rankDeltaColumn": "Rank Change",
+    "eyebrow": "RANKING SOURCES",
+    "searchPlaceholder": "Filter rankings or publishers…",
+    "resultCount": "{count} rankings",
+    "viewTable": "Table",
+    "viewCard": "Cards",
+    "openSource": "Open ranking",
+    "entriesLabel": "Entries",
+    "yearsLabel": "Years covered",
+    "viewData": "Rankings list",
+    "viewInsights": "Charts & insights",
+    "filterByYear": "Year",
+    "topCount": "Show",
+    "rankHeaderNote": "Higher rank sits further left; switch year and result count to explore.",
+    "loadErrorTitle": "Ranking data is temporarily unavailable"
   },
   "subjects": {
     "title": "Subject Rankings",
     "subtitle": "Browse subject rankings by publisher and find your research direction.",
-    "noData": "No subject data available"
+    "noData": "No subject data available",
+    "eyebrow": "SUBJECT RANKINGS",
+    "searchPlaceholder": "Search subjects…",
+    "subjectCount": "{count} subject fields",
+    "selectOrg": "Publisher",
+    "viewRanking": "View ranking"
   },
   "compare": {
     "title": "Compare Universities",
@@ -134,7 +183,16 @@
     "dimensionColumn": "Ranking / Dimension",
     "country": "Country",
     "region": "Region",
-    "selectPrompt": "Select at least one university to start comparing"
+    "selectPrompt": "Select at least one university to start comparing",
+    "eyebrow": "SIDE-BY-SIDE",
+    "selectedCount": "{count}/3 selected",
+    "clearSelection": "Clear all",
+    "searchHint": "Search in English or Chinese, up to 3 universities",
+    "emptyTitle": "Select universities to compare side by side",
+    "emptyDesc": "Compare country, latest rankings, and historical trajectories. You can also add directly from your shortlist.",
+    "removeLabel": "Remove",
+    "latestSnapshot": "Latest ranking by source",
+    "trendSection": "Historical trajectory"
   },
   "shortlist": {
     "title": "My Shortlist",
@@ -151,7 +209,8 @@
     "priority": "Priority",
     "note": "Notes",
     "unknown": "Unknown",
-    "browseUniversities": "Browse Universities"
+    "browseUniversities": "Browse Universities",
+    "countLabel": "{count} shortlisted universities"
   },
   "auth": {
     "login": "Log In",
@@ -244,6 +303,8 @@
     "previousPage": "Previous",
     "nextPage": "Next",
     "page": "Page {page}",
-    "totalItems": "{total} items"
+    "totalItems": "{total} items",
+    "errorTitle": "Data is temporarily unavailable",
+    "errorDesc": "The network or API service may be unavailable. Please try again shortly."
   }
 }

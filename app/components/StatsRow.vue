@@ -12,14 +12,18 @@ defineProps<Props>()
 </script>
 
 <template>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+  <dl class="grid grid-cols-2 md:grid-cols-4">
     <div
       v-for="(stat, idx) in stats"
       :key="idx"
-      class="text-center p-[var(--spacing-xl)]"
+      class="flex flex-col px-4 py-4 sm:px-8 md:py-2"
+      :class="[
+        idx > 0 ? 'md:border-l md:border-[var(--color-hairline)]' : '',
+        idx % 2 === 1 ? 'border-l border-[var(--color-hairline)] md:border-l' : '',
+      ]"
     >
-      <div class="heading-lg text-[var(--color-ink)]">{{ stat.value }}</div>
-      <div class="body-sm text-[var(--color-steel)] mt-1">{{ stat.label }}</div>
+      <dt class="order-2 mt-2 text-sm text-[var(--color-steel)]">{{ stat.label }}</dt>
+      <dd class="heading-lg order-1 tabular-nums text-[var(--color-ink)]">{{ stat.value }}</dd>
     </div>
-  </div>
+  </dl>
 </template>

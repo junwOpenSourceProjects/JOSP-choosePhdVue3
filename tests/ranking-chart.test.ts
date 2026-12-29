@@ -47,14 +47,13 @@ describe('useRankingChart', () => {
     expect(option.yAxis.max).toBe(111)
   })
 
-  it('buildTopBarOption 反转数据并生成柱状 tooltip', () => {
+  it('buildTopBarOption 按名次顺序生成柱长并展示真实名次', () => {
     const { buildTopBarOption } = useRankingChart()
     const option = buildTopBarOption(['MIT', 'ETH'], [2, 8])
 
-    expect(option.yAxis).toMatchObject({ data: ['ETH', 'MIT'] })
-    expect(option.xAxis).toMatchObject({ inverse: true, max: 20 })
-    expect(option.series[0]).toMatchObject({ data: [8, 2] })
-    expect(option.tooltip.formatter([{ name: 'ETH', value: 8 }])).toBe('ETH<br/>排名: #8')
+    expect(option.yAxis).toMatchObject({ data: ['MIT', 'ETH'], inverse: true })
+    expect(option.series[0].data.map((d) => d.value)).toEqual([2, 1])
+    expect(option.tooltip.formatter([{ name: 'MIT', data: { value: 2, rank: 2 } }])).toBe('MIT<br/>排名: #2')
     expect(option.tooltip.formatter([])).toBe('')
   })
 })

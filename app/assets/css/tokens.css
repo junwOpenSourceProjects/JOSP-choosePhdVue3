@@ -35,6 +35,7 @@
   --color-on-dark: #ffffff;
   --color-footer-bg: #0a0a0a;
   --color-error: #d45656;
+  --color-error-bg: #fff4f2;
 
   /* Typography sizes */
   --text-hero-display: 80px;
@@ -110,5 +111,6 @@
 
   /* Layout */
   --container-max-width: 1280px;
-  --font-family: 'DM Sans', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 }

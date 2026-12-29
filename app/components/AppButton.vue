@@ -12,6 +12,9 @@ const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   size: 'md',
   type: 'button',
+  to: undefined,
+  href: undefined,
+  disabled: false,
 })
 
 const emit = defineEmits<{
@@ -40,21 +43,30 @@ const classes = computed(() => {
     tertiary: 'btn-tertiary',
   }
 
-  return `btn-base ${sizeClass} ${variantMap[props.variant]}`
+  return `${sizeClass} ${variantMap[props.variant]}`
 })
+
+const onClick = (event: MouseEvent) => {
+  if (props.disabled) {
+    event.preventDefault()
+    return
+  }
+  emit('click', event)
+}
 </script>
 
 <template>
   <component
     :is="component"
-    :to="props.to ? to : undefined"
-    :href="href"
+    :to="component !== 'a' && !isExternal ? to : undefined"
+    :href="href || (isExternal && typeof to === 'string' ? to : undefined)"
     :target="isExternal ? '_blank' : undefined"
     :rel="isExternal ? 'noopener noreferrer' : undefined"
     :disabled="component === 'button' ? disabled : undefined"
+    :aria-disabled="component !== 'button' && disabled ? 'true' : undefined"
     :type="component === 'button' ? type : undefined"
     :class="classes"
-    @click="component === 'button' && $emit('click', $event)"
+    @click="onClick"
   >
     <slot />
   </component>

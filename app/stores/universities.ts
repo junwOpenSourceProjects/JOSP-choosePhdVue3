@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { PageResult, RankingEntryVo, University } from '~/types'
+import type { PageResult, RankingEntryVo, University, UniversityDetail } from '~/types'
 
 export const useUniversitiesStore = defineStore('universities', () => {
   const $api = useApi()
@@ -24,11 +24,11 @@ export const useUniversitiesStore = defineStore('universities', () => {
   }
 
   const fetchUniversity = async (urlId: string) => {
-    return await $api<University>(`/api/v1/universities/${urlId}`)
+    return await $api<UniversityDetail>(`/api/v1/universities/${urlId}`)
   }
 
   const fetchUniversityRankings = async (urlId: string, params?: Record<string, unknown>) => {
-    return await $api<RankingEntryVo[]>(`/api/v1/universities/${urlId}/rankings`, {
+    return await $api<PageResult<RankingEntryVo>>(`/api/v1/universities/${urlId}/rankings`, {
       method: 'GET',
       query: params,
     })

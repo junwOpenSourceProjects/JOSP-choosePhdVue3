@@ -37,7 +37,7 @@ export default defineNuxtConfig({
   // 全局 app 元信息
   app: {
     head: {
-      title: 'choosePhd · 院校选择',
+      title: 'choosePhd · 数据驱动的博士选校平台',
       titleTemplate: '%s · choosePhd',
       htmlAttrs: { lang: 'zh-CN' },
       meta: [

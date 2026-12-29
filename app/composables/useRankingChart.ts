@@ -11,6 +11,7 @@ export interface RankSeries {
 /** ECharts tooltip formatter 入参中实际用到的字段。 */
 interface TooltipParam {
   axisValue?: string | number
+  data?: unknown
   marker?: string
   seriesName?: string
   name?: string
@@ -72,6 +73,11 @@ export function useRankingChart() {
     return {
       tooltip: {
         trigger: 'axis',
+        backgroundColor: '#0a0a0a',
+        borderWidth: 0,
+        padding: [10, 14],
+        textStyle: { color: '#ffffff', fontSize: 12 },
+        extraCssText: 'border-radius:10px;',
         formatter: (params: TooltipParam[]) => {
           const year = params[0]?.axisValue ?? ''
           const lines = params
@@ -83,7 +89,7 @@ export function useRankingChart() {
       legend: {
         bottom: 0,
         type: 'scroll' as const,
-        textStyle: { color: '#5f5f5f' }
+        textStyle: { color: '#5f5f5f', fontSize: 12 }
       },
       grid: {
         left: '3%',
@@ -134,46 +140,67 @@ export function useRankingChart() {
    * @returns 直接喂给 vue-echarts / LazyChartVChart 的 option 对象
    */
   const buildTopBarOption = (names: string[], ranks: number[]) => {
+    const total = names.length
+    // Bar length illustrates ordinal position only; labels/tooltip carry the true rank.
+    const items = names.map((name, idx) => ({
+      name,
+      value: total - idx,
+      rank: ranks[idx],
+    }))
+
     return {
       tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' as const },
-        formatter: (params: TooltipParam[]) => {
-          const p = params[0]
+        trigger: 'item',
+        backgroundColor: '#0a0a0a',
+        borderWidth: 0,
+        padding: [10, 14],
+        textStyle: { color: '#ffffff', fontSize: 12 },
+        extraCssText: 'border-radius:10px;',
+        formatter: (param: TooltipParam | TooltipParam[]) => {
+          const p = Array.isArray(param) ? param[0] : param
           if (!p) return ''
-          return `${p.name ?? ''}<br/>排名: #${p.value ?? ''}`
-        }
+          const rank = (p.data as { rank?: number } | undefined)?.rank ?? '-'
+          return `${p.name ?? ''}<br/>排名: #${rank}`
+        },
       },
       grid: {
-        left: '3%',
-        right: '8%',
-        bottom: '3%',
-        top: '3%',
-        containLabel: true
+        left: '2%',
+        right: '10%',
+        bottom: '2%',
+        top: '2%',
+        containLabel: true,
       },
       xAxis: {
         type: 'value' as const,
-        inverse: true,
-        min: 1,
-        max: Math.max(20, Math.ceil(Math.max(...ranks) * 1.1)),
-        axisLine: { show: false },
-        splitLine: { lineStyle: { color: '#f2f3f5' } },
-        axisLabel: { color: '#5f5f5f' }
+        show: false,
+        min: 0,
+        max: total + 1,
+        splitLine: { show: false },
       },
       yAxis: {
         type: 'category' as const,
-        data: names.slice().reverse(),
-        axisLine: { lineStyle: { color: '#e5e7eb' } },
-        axisLabel: { color: '#0a0a0a', fontWeight: 500 }
+        inverse: true,
+        data: names,
+        axisTick: { show: false },
+        axisLine: { show: false },
+        axisLabel: { color: '#0a0a0a', fontSize: 12, fontWeight: 500, width: 150, overflow: 'truncate' as const },
       },
       series: [
         {
           type: 'bar' as const,
-          data: ranks.slice().reverse(),
-          itemStyle: { borderRadius: [0, 6, 6, 0], color: '#1456f0' },
-          label: { show: true, position: 'insideLeft' as const, formatter: '#{c}', color: '#fff' }
-        }
-      ]
+          barMaxWidth: 16,
+          data: items,
+          itemStyle: { borderRadius: [0, 999, 999, 0], color: '#1456f0' },
+          label: {
+            show: true,
+            position: 'right' as const,
+            color: '#45515e',
+            fontSize: 12,
+            fontWeight: 600,
+            formatter: (params: { data?: { rank?: number } }) => `#${params.data?.rank ?? ''}`,
+          },
+        },
+      ],
     }
   }
 

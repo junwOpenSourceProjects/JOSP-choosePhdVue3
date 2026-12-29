@@ -14,7 +14,6 @@
  */
 import { getApiErrorMessage } from '~/utils/error'
 
-const localePath = useLocalePath()
 const { t } = useI18n()
 
 useHead({ title: () => t('admin.scrapeAudit') })
@@ -75,14 +74,20 @@ const statusOf = (r: AuditRecord) => r.statusCode
 const reasonOf = (r: AuditRecord) => r.rejectReason
 
 // reason 简短摘要（限制宽度）
-const reasonShort = (r: string) => r.length > 80 ? r.slice(0, 80) + '…' : r
+const reasonShort = (r?: string | null) => {
+  const s = r ? String(r) : ''
+  if (!s) return '—'
+  return s.length > 80 ? s.slice(0, 80) + '…' : s
+}
 
 const fetchRecent = async () => {
   loading.value = true
   error.value = ''
   try {
-    const res = await $api<{ code: number; data: AuditRecord[] }>(`/admin/scrape-audit/recent?limit=${recentLimit.value}`)
-    records.value = res?.data ?? []
+    // useApi 已解包 ApiResult.data，此处直接返回 AuditRecord 数组
+    records.value = (await $api<AuditRecord[]>('/api/v1/admin/scrape-audit/recent', {
+      query: { limit: recentLimit.value },
+    })) || []
   } catch (e) {
     error.value = getApiErrorMessage(e) || '加载失败'
     records.value = []
@@ -93,8 +98,10 @@ const fetchRecent = async () => {
 
 const fetchRisky = async () => {
   try {
-    // 后端返 { risky_ip_count, top: [{ip, count}], total_ips, threshold, hours }
-    const res = await $api<{ risky_ip_count: number; top: RiskyIp[]; total_ips: number }>(`/admin/scrape-audit/risky-ips?hours=${riskyHours.value}&threshold=${riskyThreshold.value}`)
+    // 后端 data 字段为 { risky_ip_count, top: [{ip, count}], total_ips, threshold, hours }
+    const res = await $api<{ risky_ip_count?: number; top?: RiskyIp[]; total_ips?: number }>('/api/v1/admin/scrape-audit/risky-ips', {
+      query: { hours: riskyHours.value, threshold: riskyThreshold.value },
+    })
     riskyIps.value = res?.top ?? []
   } catch {
     riskyIps.value = []
@@ -108,8 +115,9 @@ const queryIp = async () => {
   }
   error.value = ''
   try {
-    const res = await $api<{ code: number; data: { ip: string; count: number } }>(`/admin/scrape-audit/ip-count?ip=${encodeURIComponent(ipQuery.value.trim())}&hours=${ipQueryHours.value}`)
-    ipQueryResult.value = res?.data ?? null
+    ipQueryResult.value = (await $api<{ ip: string; count: number }>('/api/v1/admin/scrape-audit/ip-count', {
+      query: { ip: ipQuery.value.trim(), hours: ipQueryHours.value },
+    })) || null
   } catch (e) {
     error.value = getApiErrorMessage(e) || '查询失败'
     ipQueryResult.value = null
@@ -133,7 +141,12 @@ const downloadExport = async () => {
       headers: token.value ? { Authorization: `Bearer ${token.value}` } : {},
     })
     if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`)
+      let msg = `HTTP ${res.status}`
+      try {
+        const body = await res.json()
+        if (body?.message) msg = body.message
+      } catch { /* non-JSON error body */ }
+      throw new Error(msg)
     }
     const blob = await res.blob()
     // 从 Content-Disposition header 解析服务端文件名 (优先 filename* UTF-8)
@@ -200,11 +213,13 @@ onBeforeUnmount(() => stopAutoRefresh())
 
 <template>
   <div class="container-page py-[var(--spacing-section)]">
+    <AppAdminNav />
+
     <!-- 头部 -->
     <header class="mb-[var(--spacing-xl)]">
       <div class="flex items-center gap-3 mb-2">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[var(--color-surface)] text-[var(--color-steel)] border border-[var(--color-hairline)]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]" />
           Admin
         </span>
         <span v-if="auth.user?.role" class="text-xs text-[var(--color-muted)]">{{ auth.user.role }}</span>
@@ -223,13 +238,13 @@ onBeforeUnmount(() => stopAutoRefresh())
     <!-- 工具栏 -->
     <div class="flex flex-wrap items-center gap-3 mb-[var(--spacing-lg)] p-4 rounded-[var(--radius-md)] bg-[var(--color-surface)] border border-[var(--color-hairline)]">
       <label class="flex items-center gap-2 text-sm text-[var(--color-charcoal)]">
-        <input v-model="autoRefresh" type="checkbox" class="accent-[var(--color-indigo)]" />
+        <input v-model="autoRefresh" type="checkbox" class="accent-[var(--color-indigo)]">
         自动刷新
       </label>
       <span class="text-[var(--color-hairline)]">|</span>
       <label class="flex items-center gap-2 text-sm">
         <span class="text-[var(--color-steel)]">最近</span>
-        <select v-model.number="recentLimit" @change="fetchRecent" class="px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-sm">
+        <select v-model.number="recentLimit" class="px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-sm" @change="fetchRecent">
           <option :value="20">20</option>
           <option :value="50">50</option>
           <option :value="100">100</option>
@@ -269,7 +284,7 @@ onBeforeUnmount(() => stopAutoRefresh())
         <div class="flex items-center gap-3 text-sm text-[var(--color-steel)]">
           <label class="flex items-center gap-2">
             <span>窗口</span>
-            <select v-model.number="riskyHours" @change="fetchRisky" class="px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]">
+            <select v-model.number="riskyHours" class="px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]" @change="fetchRisky">
               <option :value="1">1h</option>
               <option :value="6">6h</option>
               <option :value="24">24h</option>
@@ -278,7 +293,7 @@ onBeforeUnmount(() => stopAutoRefresh())
           </label>
           <label class="flex items-center gap-2">
             <span>阈值</span>
-            <input v-model.number="riskyThreshold" type="number" min="1" class="w-16 px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]" />
+            <input v-model.number="riskyThreshold" type="number" min="1" class="w-16 px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]">
           </label>
           <AppButton size="sm" variant="secondary" @click="fetchRisky">查询</AppButton>
         </div>
@@ -311,7 +326,7 @@ onBeforeUnmount(() => stopAutoRefresh())
           placeholder="输入 IP 地址"
           class="flex-1 min-w-[180px] px-3 py-1.5 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-sm"
           @keyup.enter="queryIp"
-        />
+        >
         <label class="flex items-center gap-2 text-sm text-[var(--color-steel)]">
           <span>窗口</span>
           <select v-model.number="ipQueryHours" class="px-2 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]">

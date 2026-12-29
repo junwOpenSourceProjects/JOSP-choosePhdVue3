@@ -5,15 +5,12 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 useHead({ title: t('auth.register') })
-
 definePageMeta({ layout: 'centered' })
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-if (authStore.isLoggedIn) {
-  await navigateTo(localePath('/'))
-}
+if (authStore.isLoggedIn) await navigateTo(localePath('/'))
 
 const username = ref('')
 const password = ref('')
@@ -45,69 +42,36 @@ const submit = async () => {
 </script>
 
 <template>
-  <div class="text-center mb-[var(--spacing-xl)]">
-    <NuxtLink :to="localePath('/')" class="inline-flex items-center gap-[var(--spacing-xs)] text-[var(--color-ink)] font-semibold text-xl tracking-tight mb-[var(--spacing-md)]">
-      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="#0A0A0A" />
-        <path d="M8 12L16 8L24 12L16 16L8 12Z" fill="#1456F0" />
-      </svg>
-      choosePhd
-    </NuxtLink>
-    <h1 class="heading-md text-[var(--color-ink)]">{{ $t('auth.register') }}</h1>
-    <p class="body-sm text-[var(--color-steel)] mt-1">创建 choosePhd 账号</p>
+  <div class="mb-8">
+    <span class="eyebrow">Create account</span>
+    <h1 class="heading-md mt-3 text-[var(--color-ink)]">创建免费账号</h1>
+    <p class="mt-2 text-sm text-[var(--color-steel)]">解锁院校排名查看与个人选校清单。</p>
   </div>
 
-  <form class="space-y-[var(--spacing-md)]" @submit.prevent="submit">
+  <form class="space-y-4" @submit.prevent="submit">
     <div>
-      <label for="username" class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('auth.username') }}</label>
-      <input
-        id="username"
-        v-model="username"
-        type="text"
-        class="text-input"
-        :placeholder="$t('auth.username')"
-        autocomplete="username"
-        required
-      >
+      <label for="username" class="mb-2 block text-sm font-medium text-[var(--color-charcoal)]">{{ $t('auth.username') }}</label>
+      <input id="username" v-model="username" type="text" class="text-input !h-11" :placeholder="$t('auth.username')" autocomplete="username" required>
     </div>
-
     <div>
-      <label for="password" class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('auth.password') }}</label>
-      <input
-        id="password"
-        v-model="password"
-        type="password"
-        class="text-input"
-        placeholder="••••••"
-        autocomplete="new-password"
-        required
-      >
+      <label for="password" class="mb-2 block text-sm font-medium text-[var(--color-charcoal)]">{{ $t('auth.password') }}</label>
+      <input id="password" v-model="password" type="password" class="text-input !h-11" placeholder="••••••••" autocomplete="new-password" required>
     </div>
-
     <div>
-      <label for="confirmPassword" class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('auth.confirmPassword') }}</label>
-      <input
-        id="confirmPassword"
-        v-model="confirmPassword"
-        type="password"
-        class="text-input"
-        placeholder="••••••"
-        autocomplete="new-password"
-        required
-      >
+      <label for="confirmPassword" class="mb-2 block text-sm font-medium text-[var(--color-charcoal)]">{{ $t('auth.confirmPassword') }}</label>
+      <input id="confirmPassword" v-model="confirmPassword" type="password" class="text-input !h-11" placeholder="••••••••" autocomplete="new-password" required>
     </div>
 
-    <div v-if="error" class="px-[var(--spacing-md)] py-[var(--spacing-sm)] rounded-[var(--rounded-md)] bg-[#fff1f1] text-[var(--color-error)] body-sm">
-      {{ error }}
-    </div>
+    <div v-if="error" class="rounded-lg border border-[#f4c7c2] bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]" role="alert">{{ error }}</div>
 
-    <AppButton variant="primary" type="submit" class="w-full justify-center" :disabled="loading">
-      {{ loading ? '...' : $t('auth.registerButton') }}
+    <AppButton variant="primary" type="submit" class="w-full" :disabled="loading">
+      {{ loading ? $t('common.loading') : $t('auth.registerButton') }}
     </AppButton>
+    <p class="text-center text-xs text-[var(--color-stone)]">注册即表示你同意平台服务条款与隐私政策</p>
   </form>
 
-  <div class="mt-[var(--spacing-xl)] text-center body-sm text-[var(--color-steel)]">
+  <div class="mt-6 border-t border-[var(--color-hairline-soft)] pt-5 text-center text-sm text-[var(--color-steel)]">
     {{ $t('auth.hasAccount') }}
-    <NuxtLink :to="localePath('/login')" class="text-[var(--color-brand-blue-deep)] hover:underline">{{ $t('auth.goLogin') }}</NuxtLink>
+    <NuxtLink :to="localePath('/login')" class="ml-1 font-medium text-[var(--color-brand-blue-deep)] hover:underline">{{ $t('auth.goLogin') }}</NuxtLink>
   </div>
 </template>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 interface Props {
-  variant: 'success' | 'new' | 'beta' | 'code'
+  variant?: 'success' | 'new' | 'beta' | 'code' | 'neutral'
   label: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  variant: 'neutral',
+})
 
 const classes = computed(() => {
   const map = {
@@ -12,6 +14,7 @@ const classes = computed(() => {
     new: 'badge badge-new',
     beta: 'badge badge-beta',
     code: 'badge badge-code',
+    neutral: 'badge badge-neutral',
   }
   return map[props.variant]
 })

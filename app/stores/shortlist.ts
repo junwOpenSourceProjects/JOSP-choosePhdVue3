@@ -39,7 +39,11 @@ export const useShortlistStore = defineStore('shortlist', () => {
       method: 'POST',
       body: payload,
     })
-    items.value.push(created)
+    // 后端为 upsert：已存在同一院校时替换原记录，避免列表出现重复项与重复 key
+    const key = created?.universityId || payload.universityId
+    const idx = items.value.findIndex((item) => item.universityId === key)
+    if (idx >= 0) items.value.splice(idx, 1, created)
+    else items.value.push(created)
     return created
   }
 

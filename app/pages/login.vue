@@ -5,16 +5,13 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 useHead({ title: t('auth.login') })
-
 definePageMeta({ layout: 'centered' })
 
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
-if (authStore.isLoggedIn) {
-  await navigateTo(localePath('/'))
-}
+if (authStore.isLoggedIn) await navigateTo(localePath('/'))
 
 const username = ref('')
 const password = ref('')
@@ -30,7 +27,8 @@ const submit = async () => {
   error.value = ''
   try {
     await authStore.login({ username: username.value, password: password.value })
-    const redirect = (route.query.redirect as string) || localePath('/')
+    const rawRedirect = String(route.query.redirect || '')
+    const redirect = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : localePath('/')
     await router.push(redirect)
   } catch (err) {
     error.value = getApiErrorMessage(err) || t('auth.loginError')
@@ -41,56 +39,31 @@ const submit = async () => {
 </script>
 
 <template>
-  <div class="text-center mb-[var(--spacing-xl)]">
-    <NuxtLink :to="localePath('/')" class="inline-flex items-center gap-[var(--spacing-xs)] text-[var(--color-ink)] font-semibold text-xl tracking-tight mb-[var(--spacing-md)]">
-      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="#0A0A0A" />
-        <path d="M8 12L16 8L24 12L16 16L8 12Z" fill="#1456F0" />
-      </svg>
-      choosePhd
-    </NuxtLink>
-    <h1 class="heading-md text-[var(--color-ink)]">{{ $t('auth.login') }}</h1>
-    <p class="body-sm text-[var(--color-steel)] mt-1">{{ $t('auth.loginButton') }}</p>
+  <div class="mb-8">
+    <span class="eyebrow">Welcome back</span>
+    <h1 class="heading-md mt-3 text-[var(--color-ink)]">{{ $t('auth.login') }} choosePhd</h1>
+    <p class="mt-2 text-sm text-[var(--color-steel)]">继续查看完整排名与已保存的选校清单。</p>
   </div>
 
-  <form class="space-y-[var(--spacing-md)]" @submit.prevent="submit">
+  <form class="space-y-5" @submit.prevent="submit">
     <div>
-      <label for="username" class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('auth.username') }}</label>
-      <input
-        id="username"
-        v-model="username"
-        type="text"
-        class="text-input"
-        :placeholder="$t('auth.username')"
-        autocomplete="username"
-        required
-      >
+      <label for="username" class="mb-2 block text-sm font-medium text-[var(--color-charcoal)]">{{ $t('auth.username') }}</label>
+      <input id="username" v-model="username" type="text" class="text-input !h-11" :placeholder="$t('auth.username')" autocomplete="username" required>
     </div>
-
     <div>
-      <label for="password" class="body-sm-medium text-[var(--color-charcoal)] block mb-[var(--spacing-xs)]">{{ $t('auth.password') }}</label>
-      <input
-        id="password"
-        v-model="password"
-        type="password"
-        class="text-input"
-        placeholder="••••••"
-        autocomplete="current-password"
-        required
-      >
+      <label for="password" class="mb-2 block text-sm font-medium text-[var(--color-charcoal)]">{{ $t('auth.password') }}</label>
+      <input id="password" v-model="password" type="password" class="text-input !h-11" placeholder="••••••••" autocomplete="current-password" required>
     </div>
 
-    <div v-if="error" class="px-[var(--spacing-md)] py-[var(--spacing-sm)] rounded-[var(--rounded-md)] bg-[#fff1f1] text-[var(--color-error)] body-sm">
-      {{ error }}
-    </div>
+    <div v-if="error" class="rounded-lg border border-[#f4c7c2] bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]" role="alert">{{ error }}</div>
 
-    <AppButton variant="primary" type="submit" class="w-full justify-center" :disabled="loading">
-      {{ loading ? '...' : $t('auth.loginButton') }}
+    <AppButton variant="primary" type="submit" class="w-full" :disabled="loading">
+      {{ loading ? $t('common.loading') : $t('auth.loginButton') }}
     </AppButton>
   </form>
 
-  <div class="mt-[var(--spacing-xl)] text-center body-sm text-[var(--color-steel)]">
+  <div class="mt-7 border-t border-[var(--color-hairline-soft)] pt-6 text-center text-sm text-[var(--color-steel)]">
     {{ $t('auth.noAccount') }}
-    <NuxtLink :to="localePath('/register')" class="text-[var(--color-brand-blue-deep)] hover:underline">{{ $t('auth.goRegister') }}</NuxtLink>
+    <NuxtLink :to="localePath('/register')" class="ml-1 font-medium text-[var(--color-brand-blue-deep)] hover:underline">{{ $t('auth.goRegister') }}</NuxtLink>
   </div>
 </template>

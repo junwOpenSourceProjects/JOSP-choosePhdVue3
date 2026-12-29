@@ -26,7 +26,7 @@
     "title": "choosePhd",
     "subtitle": "数据驱动的博士选校决策平台",
     "hero": "让每一个博士申请都建立在可靠数据之上",
-    "heroSub": "整合全球 10+ 权威榜单，覆盖 5000+ 院校，助你做出最明智的选校决策",
+    "heroSub": "整合 270+ 全球榜单、覆盖 7,000+ 院校，用数据做出更明智的选校决策",
     "ctaBrowse": "浏览院校",
     "ctaCompare": "开始对比",
     "statsUniversities": "院校",
@@ -35,7 +35,24 @@
     "statsSubjects": "学科",
     "featuredRankings": "精选榜单",
     "topUniversities": "顶尖院校",
-    "quickEntry": "快速入口"
+    "quickEntry": "快速入口",
+    "heroLine1": "用数据，",
+    "heroLine2": "选对博士院校。",
+    "heroSearchPlaceholder": "输入大学名称，直接查看排名表现…",
+    "heroSearchButton": "查院校",
+    "quickRankings": "热门榜单",
+    "liveSnapshot": "最新世界排名快照",
+    "liveSnapshotMeta": "实时读取公开榜单 · 点击院校深入分析",
+    "featuredSub": "不同榜单衡量不同维度。先从主流榜单切入，再看跨榜一致性。",
+    "viewAllRankings": "查看全部榜单",
+    "topSub": "按最新综合排名浏览全球头部院校，点击查看跨榜单排名历史。",
+    "browseAllUniversities": "探索全部院校",
+    "quickEntrySub": "从找学校、查榜单、比差异到管理目标清单，一条路径完成选校初筛。",
+    "dataNoteTitle": "不只盯着一个数字",
+    "dataNoteBody": "QS 偏声誉与国际化，US News 与 ARWU 更偏科研产出。把同一所学校放进多个榜单里，才能看到完整坐标。",
+    "learnMethodology": "阅读榜单方法对比",
+    "openCompare": "打开院校对比",
+    "rankSourceLabel": "综合榜单快照"
   },
   "universities": {
     "title": "院校库",
@@ -51,7 +68,20 @@
     "noResults": "未找到匹配的院校",
     "addToShortlist": "加入清单",
     "adding": "添加中…",
-    "viewDetail": "查看详情"
+    "viewDetail": "查看详情",
+    "eyebrow": "UNIVERSITY DIRECTORY",
+    "resultCount": "共 {total} 所院校",
+    "filterPanel": "筛选条件",
+    "allContinents": "全部大洲",
+    "allTags": "全部标签",
+    "clearFilters": "重置筛选",
+    "viewGrid": "网格",
+    "viewTable": "列表",
+    "bestRankLabel": "最佳排名",
+    "noResultsHint": "试试减少筛选条件，或更换搜索关键词。",
+    "loadErrorTitle": "院校数据暂时无法加载",
+    "loadErrorDesc": "请稍后重试，或检查本地后端服务是否已启动。",
+    "schoolIndex": "院校索引"
   },
   "universityDetail": {
     "title": "院校详情",
@@ -112,12 +142,31 @@
     "universityColumn": "大学",
     "countryColumn": "国家",
     "scoreColumn": "分数",
-    "rankDeltaColumn": "排名变化"
+    "rankDeltaColumn": "排名变化",
+    "eyebrow": "RANKING SOURCES",
+    "searchPlaceholder": "筛选榜单名称或发布机构…",
+    "resultCount": "共 {count} 个榜单",
+    "viewTable": "表格",
+    "viewCard": "卡片",
+    "openSource": "查看榜单",
+    "entriesLabel": "排名记录",
+    "yearsLabel": "覆盖年份",
+    "viewData": "排名列表",
+    "viewInsights": "图表洞察",
+    "filterByYear": "年份",
+    "topCount": "展示数量",
+    "rankHeaderNote": "排名越靠前越靠左；可切换年份与展示数量。",
+    "loadErrorTitle": "榜单数据暂时无法加载"
   },
   "subjects": {
     "title": "学科排名",
     "subtitle": "按榜单机构浏览学科排名，找到适合你的研究方向。",
-    "noData": "暂无学科数据"
+    "noData": "暂无学科数据",
+    "eyebrow": "SUBJECT RANKINGS",
+    "searchPlaceholder": "搜索学科名称…",
+    "subjectCount": "{count} 个学科方向",
+    "selectOrg": "发布机构",
+    "viewRanking": "查看学科榜单"
   },
   "compare": {
     "title": "院校对比",
@@ -134,7 +183,16 @@
     "dimensionColumn": "榜单 / 维度",
     "country": "国家",
     "region": "地区",
-    "selectPrompt": "请选择至少一所院校开始对比"
+    "selectPrompt": "请选择至少一所院校开始对比",
+    "eyebrow": "SIDE-BY-SIDE",
+    "selectedCount": "已选择 {count}/3 所",
+    "clearSelection": "清空已选",
+    "searchHint": "支持中英文校名，最多同时对比 3 所院校",
+    "emptyTitle": "选择院校，开始横向对比",
+    "emptyDesc": "并排比较国家地区、各榜单最新排名与历年走势。你也可以从选校清单一键加入。",
+    "removeLabel": "移除",
+    "latestSnapshot": "各榜单最新排名",
+    "trendSection": "排名走势对比"
   },
   "shortlist": {
     "title": "我的选校清单",
@@ -151,7 +209,8 @@
     "priority": "优先级",
     "note": "备注",
     "unknown": "未知",
-    "browseUniversities": "去院校库添加"
+    "browseUniversities": "去院校库添加",
+    "countLabel": "共 {count} 所目标院校"
   },
   "auth": {
     "login": "登录",
@@ -159,7 +218,7 @@
     "username": "用户名",
     "password": "密码",
     "confirmPassword": "确认密码",
-    "loginButton": "前往登录",
+    "loginButton": "登录",
     "registerButton": "注册",
     "noAccount": "还没有账号？",
     "hasAccount": "已有账号？",
@@ -228,7 +287,7 @@
   "common": {
     "loading": "加载中...",
     "error": "出错了",
-    "retry": "重试",
+    "retry": "重新加载",
     "save": "保存",
     "cancel": "取消",
     "delete": "删除",
@@ -244,6 +303,8 @@
     "previousPage": "上一页",
     "nextPage": "下一页",
     "page": "第 {page} 页",
-    "totalItems": "共 {total} 条"
+    "totalItems": "共 {total} 条",
+    "errorTitle": "数据暂时无法加载",
+    "errorDesc": "网络或服务暂时不可用，请稍后重试。"
   }
 }
